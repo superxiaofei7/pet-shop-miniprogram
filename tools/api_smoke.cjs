@@ -1,0 +1,20 @@
+﻿const B='http://localhost:8080';
+const j=async(r)=>{const t=await r.text(); try{return JSON.parse(t)}catch{return t}};
+(async()=>{
+  const health=await j(await fetch(B+'/actuator/health')); console.log('health',health.status);
+  const home=await j(await fetch(B+'/api/v1/home')); console.log('home',home.code,'cats',home.data.categories.length,'hot',home.data.hotProducts.length);
+  const login=await j(await fetch(B+'/api/v1/auth/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'petuser',password:'123456'})}));
+  console.log('login',login.code,login.data.user.nickname,login.data.user.points);
+  const h={Authorization:'Bearer '+login.data.token,'Content-Type':'application/json'};
+  const add=await j(await fetch(B+'/api/v1/cart/add',{method:'POST',headers:h,body:JSON.stringify({productId:3,quantity:1})}));
+  console.log('cart add',add.code,add.data);
+  const cart=await j(await fetch(B+'/api/v1/cart/list',{headers:h})); const id=cart.data[0].id;
+  const sub=await j(await fetch(B+'/api/v1/order/submit',{method:'POST',headers:h,body:JSON.stringify({addressId:1,cartItemIds:[id]})}));
+  console.log('submit',sub.code,sub.data.orderNo,sub.data.payAmount,sub.data.status);
+  const pay=await j(await fetch(B+'/api/v1/order/'+sub.data.id+'/pay',{method:'POST',headers:h,body:JSON.stringify({payType:1})}));
+  console.log('pay',pay.code,pay.data.status,pay.data.mock);
+  const al=await j(await fetch(B+'/api/v1/auth/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'admin',password:'admin123'})}));
+  const dash=await j(await fetch(B+'/api/admin/v1/dashboard',{headers:{Authorization:'Bearer '+al.data.token}}));
+  console.log('dashboard',dash.code,'todaySales',dash.data.todaySales,'orders',dash.data.totalOrders,'pending',dash.data.pendingShipments,'trend',dash.data.trend.length,'cats',dash.data.categorySales.length);
+  const img=await fetch(B+'/images/products/p1.svg'); console.log('image',img.status,img.headers.get('content-type'));
+})().catch(e=>{console.error('FAIL',e);process.exit(1)});

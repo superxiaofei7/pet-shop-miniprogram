@@ -1,0 +1,19 @@
+{
+  "name": "pet-shop-miniprogram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "宠爱之家微信小程序（uni-app + Vue 3）",
+  "scripts": {
+    "dev:mp-weixin": "node scripts/mp.cjs dev",
+    "build:mp-weixin": "node scripts/mp.cjs build"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "3.0.0-4020920240930001",
+    "@dcloudio/uni-mp-weixin": "3.0.0-4020920240930001",
+    "vue": "^3.4.21"
+  },
+  "devDependencies": {
+    "@dcloudio/vite-plugin-uni": "3.0.0-4020920240930001",
+    "vite": "5.2.8"
+  }
+}

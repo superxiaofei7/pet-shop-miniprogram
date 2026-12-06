@@ -1,0 +1,97 @@
+server:
+  port: ${SERVER_PORT:8081}
+  shutdown: graceful
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: application/json,application/xml,text/html,text/plain,text/css,application/javascript
+  tomcat:
+    threads:
+      max: ${TOMCAT_MAX_THREADS:400}
+      min-spare: ${TOMCAT_MIN_SPARE_THREADS:50}
+    accept-count: 1000
+    max-connections: 10000
+    connection-timeout: 20000
+    max-keep-alive-requests: 1000
+
+spring:
+  application:
+    name: pet-shop-backend
+  profiles:
+    active: dev
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:mem:petshop;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;LOCK_TIMEOUT=10000
+    username: sa
+    password: ""
+    hikari:
+      pool-name: PetHikariPool
+      maximum-pool-size: ${DB_POOL_SIZE:40}
+      minimum-idle: 10
+      connection-timeout: 3000
+      validation-timeout: 1000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      keepalive-time: 60000
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/h2/schema.sql
+      data-locations: classpath:db/h2/data.sql
+      encoding: UTF-8
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      settings:
+        web-allow-others: false
+  jackson:
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+petshop:
+  jwt:
+    secret: ${JWT_SECRET:pet-shop-demo-secret-key-please-change-in-production-2026}
+    expire-hours: 2
+  order:
+    unpaid-timeout-minutes: 30
+    auto-confirm-days: 7
+  ai:
+    # Default: Zhipu GLM-4.5-Flash (free, OpenAI compatible). Set AI_API_KEY to enable.
+    # Local Ollama: AI_BASE_URL=http://localhost:11434/v1 + AI_MODEL=qwen2.5:7b (no key needed)
+    # Aliyun DashScope: AI_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1 + AI_MODEL=qwen-plus
+    enabled: ${AI_ENABLED:true}
+    base-url: ${AI_BASE_URL:https://open.bigmodel.cn/api/paas/v4}
+    api-key: ${AI_API_KEY:}
+    model: ${AI_MODEL:glm-5.4}
+    daily-limit: 50
+  cors:
+    allowed-origins: "*"
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: always
+
+logging:
+  level:
+    root: info
+    com.petshop: info
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"

@@ -1,0 +1,35 @@
+# Java
+backend/target/
+backend/run/
+backend/.m2repo/
+*.class
+*.log
+
+# Node
+frontend/*/node_modules/
+frontend/*/dist/
+frontend/*/.env.local
+miniprogram/node_modules/
+miniprogram/dist/
+miniprogram/.tmp/
+tools/node_modules/
+.npm-cache/
+frontend/*/.tmp/
+.tmp/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local config / secrets
+deploy/.env
+backend/src/main/resources/application-local.yml
+miniprogram/project.private.config.json
+
+# Generated helper artifacts
+tools/HashGen.class

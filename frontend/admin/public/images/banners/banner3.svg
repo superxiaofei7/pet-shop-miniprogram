@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E8EFFB"/><stop offset="1" stop-color="#CFE0F8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="620" fill="url(#bg)"/>
+  <circle cx="1380" cy="120" r="260" fill="#fff" opacity=".25"/>
+  <circle cx="1250" cy="520" r="180" fill="#fff" opacity=".18"/>
+  <path d="M900 620c120-160 260-180 420-120s220 60 280 20v100z" fill="#fff" opacity=".2"/>
+  <g opacity=".5" fill="#5E7FBE">
+    <ellipse cx="120" cy="120" rx="10" ry="13" transform="rotate(-20 120 120)"/>
+    <ellipse cx="100" cy="140" rx="6" ry="8"/><ellipse cx="140" cy="140" rx="6" ry="8"/>
+    <ellipse cx="120" cy="158" rx="10" ry="12"/>
+  </g>
+  <text x="110" y="230" font-size="64" font-weight="900" fill="#3E342C" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">智能用品焕新季</text>
+  <text x="112" y="290" font-size="24" fill="#5E5147" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">让养宠更简单，精选智能好物</text>
+  <rect x="110" y="340" width="190" height="58" rx="29" fill="#5E7FBE"/>
+  <text x="205" y="377" text-anchor="middle" font-size="18" font-weight="700" fill="#fff" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">立即选购</text>
+  <text x="1450" y="420" font-size="300" text-anchor="middle" font-family="'Segoe UI Emoji','Apple Color Emoji',sans-serif" opacity=".92">💧</text>
+</svg>

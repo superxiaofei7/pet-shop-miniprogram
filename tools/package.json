@@ -1,0 +1,16 @@
+{
+  "name": "pet-shop-tools",
+  "version": "1.0.0",
+  "private": true,
+  "description": "素材生成、数据库脚本生成与 UI 冒烟测试脚本",
+  "scripts": {
+    "assets": "python generate_assets.py",
+    "sql": "python build_mysql_sql.py",
+    "check:mp": "node check_miniprogram.cjs",
+    "check:ui": "node ui_check.cjs",
+    "smoke": "node api_smoke.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.65.2"
+  }
+}

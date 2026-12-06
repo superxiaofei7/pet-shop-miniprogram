@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E6F1FB"/><stop offset="1" stop-color="#C9DDF4"/>
+    </linearGradient>
+    <filter id="sh" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#5E84AE" flood-opacity=".25"/>
+    </filter>
+  </defs>
+  <rect width="900" height="620" fill="url(#bg)"/>
+  <circle cx="740" cy="110" r="190" fill="#fff" opacity=".35"/>
+  <circle cx="120" cy="540" r="150" fill="#fff" opacity=".25"/>
+  <path d="M0 430c140-60 260 40 420 0s300-80 480-20v210H0z" fill="#fff" opacity=".22"/>
+  <g filter="url(#sh)">
+    <circle cx="470" cy="280" r="150" fill="#fff" opacity=".75"/>
+    <text x="470" y="345" font-size="150" text-anchor="middle" font-family="'Segoe UI Emoji','Apple Color Emoji',sans-serif">✂️</text>
+  </g>
+  <text x="70" y="110" font-size="13" letter-spacing="4" fill="#5E84AE" opacity=".8" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">洗护美容</text>
+  <text x="70" y="160" font-size="38" font-weight="800" fill="#3E342C" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">狗狗精致美容</text>
+  <text x="70" y="196" font-size="12" letter-spacing="3" fill="#5E84AE" opacity=".55" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">PET CARE SERVICE</text>
+  <g transform="translate(70,500)">
+    <rect width="150" height="42" rx="21" fill="#fff" opacity=".85"/>
+    <text x="75" y="27" text-anchor="middle" font-size="13" font-weight="700" fill="#5E84AE" font-family="'Microsoft YaHei','PingFang SC','Noto Sans SC',sans-serif">专业门店服务</text>
+  </g>
+</svg>
